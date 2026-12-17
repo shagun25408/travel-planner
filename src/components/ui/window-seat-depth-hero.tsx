@@ -43,7 +43,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 
 /* ---------- content ---------- */
 
-const PHOTO = "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2200&h=1467&q=88";
+const PHOTO = "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2200&h=1467&q=88";
 // White is near and black is far. This depth image is used to add layered
 // parallax to the central destination view.
 const DEPTH_MAP = "https://cdn.21st.dev/assets/mirror/6e/6ef3150cd3a827000b25a4827bbd0dad3e476f8a12d116f528683bd98d8b8418.webp";
@@ -92,8 +92,8 @@ const MIDDLE = 2;
 
 const INK = "#1f2328";
 // The headlines take the deep red of the heather in the view.
-const HEATHER = "#8c2a47";
-const WALL = "#e4e7ea";
+const HEATHER = "#203b32";
+const WALL = "#f5f2e9";
 const SANS = '"Manrope", ui-sans-serif, system-ui, sans-serif';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -1039,8 +1039,8 @@ function Arrival({ show, onCreateTrip }: { show: boolean; onCreateTrip: () => vo
 const STYLES = `
 .wsd-wall {
   background:
-    radial-gradient(120% 80% at 50% 0%, #f3f5f6 0%, rgba(243, 245, 246, 0) 60%),
-    linear-gradient(180deg, #eaedef 0%, #dde1e4 100%);
+    radial-gradient(120% 80% at 50% 0%, #fffdf6 0%, rgba(255, 253, 246, 0) 60%),
+    linear-gradient(180deg, #f8f6ef 0%, #e8e5dc 100%);
 }
 .wsd-layer { position: absolute; inset: 0; transform-origin: 0 0; }
 .wsd-grain {
@@ -1081,7 +1081,7 @@ const STYLES = `
   position: absolute;
   inset: 0;
   border-radius: 50% / 36%;
-  background: linear-gradient(160deg, #fdfdfd 0%, #eff1f3 52%, #e1e5e8 100%);
+  background: linear-gradient(160deg, #fffefa 0%, #f2efe7 52%, #dfddd5 100%);
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.95),
     inset 0 0 0 1px rgba(28, 36, 44, 0.05),
@@ -1093,7 +1093,7 @@ const STYLES = `
   position: absolute;
   inset: 7%;
   border-radius: 50% / 37%;
-  background: linear-gradient(180deg, #d6dbdf 0%, #e8ebee 45%, #f3f5f6 100%);
+  background: linear-gradient(180deg, #dedbd2 0%, #f0eee7 45%, #fbf9f2 100%);
   box-shadow: inset 0 6px 14px rgba(20, 30, 40, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.9);
 }
 .wsd-pane {
@@ -1101,7 +1101,7 @@ const STYLES = `
   inset: ${PANE_INSET * 100}%;
   overflow: hidden;
   border-radius: 50% / 38%;
-  background: #b7c3cd;
+  background: #b7c3bd;
   isolation: isolate;
 }
 .wsd-ghost { background: transparent; box-shadow: none; }
@@ -1130,7 +1130,7 @@ const STYLES = `
 .wsd-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #f6f7f8 0%, #e7eaed 90%, #d9dde1 100%);
+  background: linear-gradient(180deg, #fbf9f2 0%, #f0eee8 90%, #ddd9d0 100%);
 }
 .wsd-track-run { transition: transform 620ms cubic-bezier(0.19, 1, 0.22, 1); }
 .wsd-track:hover .wsd-track-run, .wsd-track:focus-visible .wsd-track-run { transform: translateX(-50%); }

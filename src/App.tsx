@@ -49,7 +49,7 @@ const places = [
   {
     name: "Swiss Alps",
     country: "Switzerland",
-    image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1400&q=85",
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=85",
     description: "A high-altitude hush, bright blue lakes and trails that make time feel generous.",
     season: "June — September",
     budget: "$220",

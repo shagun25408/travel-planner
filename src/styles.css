@@ -269,9 +269,6 @@ a { color: inherit; text-decoration: none; }
 .storage-warning { top: 17px; }
 .toast-notice { bottom: 24px; background: var(--forest); }
 
-@media (min-width: 1500px) {
-}
-
 @media (max-width: 900px) {
   .content-wrap { width: calc(100% - 64px); }
   .site-nav { grid-template-columns: 1fr auto auto; padding-inline: 32px; }
