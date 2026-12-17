@@ -1219,8 +1219,11 @@ export function WindowSeatDepthHero({ onCreateTrip }: { onCreateTrip: () => void
           style={still ? { color: INK } : { opacity: headOpacity, y: headY, color: INK }}
         >
           <div className="absolute inset-x-5 top-[max(5.5rem,11svh)] flex flex-col items-center text-center md:inset-x-[6cqw]">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.2em] text-[#7d8060]">
+              YOUR NEXT CHAPTER STARTS HERE
+            </p>
             <h1
-              className="-mb-[0.22em] flex flex-col items-center pb-[0.22em] text-[clamp(2.3rem,5.4cqw,4.9rem)] leading-[1.02] tracking-[-0.035em] md:flex-row md:gap-[0.24em]"
+              className="-mb-[0.22em] flex flex-col items-center pb-[0.22em] text-[clamp(1.75rem,5.4cqw,4.9rem)] leading-[1.02] tracking-[-0.035em]"
               style={{ color: HEATHER, ...EDGE_FADE }}
             >
               <MaskLine show={show} delay={0.1} reduce={still} className="font-light">
