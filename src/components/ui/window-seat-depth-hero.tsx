@@ -11,9 +11,9 @@ import {
 } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
-/* A row of cabin windows, each with a different island or coast outside.
+/* A row of cabin windows, each with a different destination outside.
    The scroll walks up to the middle one, the window fills the screen, and
-   the camera carries on out of it, low over the red marsh.
+   the camera carries on out into the landscape.
 
    The wall and the windows are plain elements, modelled with gradients:
    a moulded frame, the reveal stepping in, the pane set back in it. They
@@ -22,20 +22,20 @@ import { ArrowDown, ArrowRight } from "lucide-react";
    slowly and the reveal opens up, the way it does when you lean in.
 
    What the middle window shows is a canvas above the wall, cut to the pane
-   in the shader: a photograph with a depth map of the same framing. It is
+   in the shader: a photograph with depth-driven parallax. It is
    far away, so it grows far more slowly than the window around it; close
    up the seal of the outer pane shows as a thin ring inside the inner one.
    Everything hangs on one camera move that only ever goes forward: the
    wall, the pane and the view all take their scale from how far the camera
    has come, each by its own depth. The depth map already works on the way
-   in, so the near heather starts to lift off the far marsh while the window
-   is still small. Once the pane covers the screen the wall is gone, low
-   cloud passes, and the view settles low over the marsh, where parallax
-   occlusion lets the near heather cover what lies behind it instead of
+   in, so the near landscape starts to lift off the far distance while the
+   window is still small. Once the pane covers the screen the wall is gone,
+   low cloud passes, and the view settles into the destination, where
+   parallax occlusion lets near ground cover what lies behind it instead of
    dragging it along. A slow sway of the head keeps near and far ground
    shifting against each other even without a pointer, on a phone too.
 
-   Both headlines are set in the deep red of the heather.
+   Both headlines use Wanderly's deep forest green.
 
    Under reduced motion the row of windows stands with its headline.
 
@@ -91,8 +91,7 @@ const ROUTES: Route[] = [
 const MIDDLE = 2;
 
 const INK = "#1f2328";
-// The headlines take the deep red of the heather in the view.
-const HEATHER = "#203b32";
+const FOREST = "#203b32";
 const WALL = "#f5f2e9";
 const SANS = '"Manrope", ui-sans-serif, system-ui, sans-serif';
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -223,7 +222,7 @@ vec3 outside(vec2 q) {
   vec2 uv = clamp(base - disp * tB, vec2(0.001), vec2(0.999));
   vec3 col = texture2D(uPhoto, uv, -0.5).rgb;
   // Once the text arrives the lower part of the photo goes a little darker,
-  // so white type reads on the heather.
+  // so white type reads over the landscape.
   col *= 1.0 - uDim * 0.46 * smoothstep(0.45, 1.0, q.y / uStage.y);
 
   // Low cloud: three sheets that each come towards the camera, grow and
@@ -312,7 +311,7 @@ function coverScale(w: number, h: number, hx: number, hy: number) {
   return z;
 }
 
-/* The part of the marsh photograph that fills a rect: cover, then a little
+/* The part of the landscape photograph that fills a rect: cover, then a little
    closer, so the furthest any pixel is pushed still lands on the photo.
    The river bend stays in view in a narrow rect. */
 function photoView(rect: Rect) {
@@ -361,7 +360,7 @@ const viewScale = (c: number) => (1 + VIEW_DEPTH) / (1 + VIEW_DEPTH - c);
 /* Where the camera is at scroll progress p. Up to the window the wall's
    scale grows geometrically with the eased move, so the walk reads as one
    steady approach; beyond it the camera keeps the speed it had and flies
-   on over the marsh. It never turns back. */
+   on into the landscape. It never turns back. */
 function shotAt(p: number, k: Walk): Shot {
   const s = easeInOut(between(p, TRAVEL));
   const lnZ = Math.log(k.zEnd);
@@ -694,7 +693,7 @@ function useWindowWalk({
 
       // Depth from the same move: the further the camera has come, the more
       // near ground spreads ahead of far ground, from the first step on.
-      // Settling low over the marsh adds to it as the camera comes down.
+      // Settling into the landscape adds to it as the camera comes down.
       const grow = clamp01(Math.log(viewScale(t.c)) / walk.grown);
       const dsc = smooth(between(p, DESCENT));
       const fx = ext.x + ((0.6 - view.u0) / view.du) * ext.w;
@@ -710,7 +709,7 @@ function useWindowWalk({
       gl.uniform1f(uni.seal, depthScale(z, OUTER_PANE_DEPTH) / t.pane);
       gl.uniform4f(uni.view, view.u0, view.v0, view.du, view.dv);
       // Leaning moves the view against the window, and the camera drifts a
-      // little sideways and down as it comes; the far marsh is the pivot, so
+      // little sideways and down as it comes; the distant view is the pivot, so
       // the sky drifts a little the other way.
       gl.uniform2f(
         uni.shift,
@@ -998,8 +997,8 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
   "<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#g)'/></svg>",
 )}")`;
 
-/* Over the marsh: the headline in the sky, the rest low over the darkened
-   heather. */
+/* At the destination: the headline in the sky, the rest over the darkened
+   landscape. */
 function Arrival({ show, onCreateTrip }: { show: boolean; onCreateTrip: () => void }) {
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 14 },
@@ -1010,7 +1009,7 @@ function Arrival({ show, onCreateTrip }: { show: boolean; onCreateTrip: () => vo
     <div className="pointer-events-none absolute inset-0 z-30 flex flex-col justify-between px-5 pb-8 pt-[4.5rem] md:px-[6cqw] md:pb-[max(3.5rem,7svh)] md:pt-[max(4.5rem,8svh)]">
       <h2
         className="w-fit max-w-[11em] pb-[0.22em] text-[clamp(2.4rem,6.4cqw,5.5rem)] leading-[1.02] tracking-[-0.035em]"
-        style={{ color: HEATHER, ...EDGE_FADE }}
+        style={{ color: FOREST, ...EDGE_FADE }}
       >
         <MaskLine show={show} delay={0} reduce={false} className="font-light">
           Some journeys
@@ -1224,7 +1223,7 @@ export function WindowSeatDepthHero({ onCreateTrip }: { onCreateTrip: () => void
             </p>
             <h1
               className="-mb-[0.22em] flex flex-col items-center pb-[0.22em] text-[clamp(1.75rem,5.4cqw,4.9rem)] leading-[1.02] tracking-[-0.035em]"
-              style={{ color: HEATHER, ...EDGE_FADE }}
+              style={{ color: FOREST, ...EDGE_FADE }}
             >
               <MaskLine show={show} delay={0.1} reduce={still} className="font-light">
                 Some journeys
